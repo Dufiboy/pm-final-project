@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RouteLogic Brainstorm Mindmap</title>
+<style>
+  :root {
+    --bg: #f7f6f2; --card: #ffffff; --ink: #1f2328; --muted: #5b6370; --line: #d9d6cc;
+    --crit: #b42318; --high: #d97706; --med: #2563eb; --low: #6b7280;
+    --tension: #7c3aed;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #161719; --card: #1f2125; --ink: #e8e8e6; --muted: #9ba1ab; --line: #34373d; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  .wrap { max-width: 1200px; margin: 0 auto; padding: 32px 20px 56px; }
+  h1 { font-size: 26px; margin: 0 0 4px; }
+  .sub { color: var(--muted); margin: 0 0 24px; }
+  .root { display: inline-block; background: var(--ink); color: var(--bg); padding: 12px 22px; border-radius: 999px; font-weight: 650; margin-bottom: 24px; }
+  .root small { font-weight: 400; opacity: .75; margin-left: 8px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 18px; }
+  .branch { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 18px 18px 14px; border-top: 4px solid var(--accent, var(--ink)); }
+  .branch.wide { grid-column: 1 / -1; }
+  .branch h2 { font-size: 17px; margin: 0 0 4px; }
+  .branch .why { color: var(--muted); font-size: 13px; margin: 0 0 12px; }
+  .leaf { margin: 0 0 12px; padding-left: 12px; border-left: 2px solid var(--line); }
+  .leaf > strong { display: block; font-size: 14px; }
+  ul { margin: 4px 0 0; padding-left: 18px; }
+  li { margin: 3px 0; font-size: 14px; }
+  .tag { display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: .03em; text-transform: uppercase; padding: 1px 7px; border-radius: 999px; color: #fff; margin-right: 6px; vertical-align: 1px; }
+  .crit { background: var(--crit); } .high { background: var(--high); } .med { background: var(--med); } .low { background: var(--low); }
+  .tension { background: var(--tension); }
+  .ev { color: var(--muted); font-size: 12px; white-space: nowrap; }
+  .quad { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .q { border: 1px dashed var(--line); border-radius: 10px; padding: 10px 12px; }
+  .q h3 { font-size: 13px; margin: 0 0 4px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); }
+  .flag { border: 1px solid var(--tension); border-radius: 12px; padding: 14px 16px; margin-bottom: 12px; background: color-mix(in srgb, var(--tension) 7%, var(--card)); }
+  .flag h3 { margin: 0 0 4px; font-size: 15px; }
+  .flag p { margin: 4px 0; font-size: 14px; }
+  .note { color: var(--muted); font-size: 12.5px; margin-top: 24px; }
+  @media (max-width: 640px) { .quad { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>RouteLogic: Brainstorm Mindmap</h1>
+  <p class="sub">Built from 12 user research notes (UXR-01 to UXR-12) and 10 bug reports (BUG-2031 to BUG-2090). Effort and impact ratings are PM estimates to validate, not measured values.</p>
+  <div class="root">RouteLogic<small>last-mile dispatch + driver app</small></div>
+
+  <div class="grid">
+
+    <!-- 1. JOBS -->
+    <section class="branch" style="--accent:#0f766e">
+      <h2>1. Core jobs-to-be-done</h2>
+      <p class="why">What each user is actually hiring the product to do</p>
+
+      <div class="leaf"><strong>Driver: finish a stop fast, under bad conditions</strong>
+        <ul>
+          <li>Mark delivered in one motion, in rain, with a package in hand <span class="ev">UXR-01, UXR-11</span></li>
+          <li>See the next stop and its access details without hunting <span class="ev">UXR-05, UXR-11</span></li>
+          <li>Keep the route working with no signal <span class="ev">UXR-06</span></li>
+        </ul>
+      </div>
+
+      <div class="leaf"><strong>Dispatcher: direct routes and trust the board</strong>
+        <ul>
+          <li>Reassign a route and know the driver has it <span class="ev">UXR-02</span></li>
+          <li>See true live status, not a lagging one <span class="ev">UXR-09</span></li>
+        </ul>
+      </div>
+
+      <div class="leaf"><strong>Warehouse / ops: proof of delivery that works first time</strong>
+        <ul><li>Photo proof uploads and confirms success <span class="ev">UXR-07</span></li></ul>
+      </div>
+
+      <div class="leaf"><strong>Manager / buyer: control, reporting, value for money</strong>
+        <ul>
+          <li>Admin reporting is the reason the product was bought <span class="ev">UXR-10</span></li>
+          <li>Frontline usability justifies the spend <span class="ev">UXR-04</span></li>
+        </ul>
+      </div>
+
+      <div class="leaf"><strong>New driver: become productive in a day</strong>
+        <ul><li>Learn the five core actions without training overhead <span class="ev">UXR-08</span></li></ul>
+      </div>
+    </section>
+
+    <!-- 2. FRICTION -->
+    <section class="branch wide" style="--accent:#b42318">
+      <h2>2. Key friction points in existing behavior</h2>
+      <p class="why">Pain points grouped by theme. Severity follows the bug report where one exists.</p>
+
+      <div class="grid" style="grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 12px;">
+        <div class="leaf"><strong>Technical stability</strong>
+          <ul>
+            <li><span class="tag crit">Critical</span>Android crash past ~40 stops loses the remaining route <span class="ev">BUG-2031, UXR-03</span></li>
+            <li><span class="tag low">Low</span>Urban GPS drift (up to 200m) triggers false "arrived" <span class="ev">BUG-2085</span></li>
+          </ul>
+        </div>
+        <div class="leaf"><strong>Dispatch sync and status</strong>
+          <ul>
+            <li><span class="tag crit">Critical</span>Reassignments take 8–15 min and send no push; drivers act on stale routes <span class="ev">BUG-2044, UXR-02</span></li>
+            <li><span class="tag med">Medium</span>Status lags 20–60 min; completed stops show "in progress" <span class="ev">BUG-2072, UXR-09</span></li>
+          </ul>
+        </div>
+        <div class="leaf"><strong>Offline and connectivity</strong>
+          <ul>
+            <li><span class="tag high">High</span>Stop list not cached offline; rural routes blocked <span class="ev">BUG-2050, UXR-06</span></li>
+            <li><span class="tag high">High</span>Photo upload fails silently ~35% on weak signal, no retry <span class="ev">BUG-2061, UXR-07</span></li>
+          </ul>
+        </div>
+        <div class="leaf"><strong>Core action effort</strong>
+          <ul>
+            <li><span class="tag high">High</span>"Mark delivered" takes 3 taps across 3 screens <span class="ev">BUG-2055, UXR-01</span></li>
+            <li><span class="tag med">Medium</span>Start Route and Mark Delivered buried 2–3 levels deep <span class="ev">BUG-2079, UXR-11, UXR-12</span></li>
+          </ul>
+        </div>
+        <div class="leaf"><strong>Routing intelligence</strong>
+          <ul>
+            <li><span class="tag med">Medium</span>Optimization ignores closures, loading docks, one-way streets; no saved local overrides <span class="ev">BUG-2068, UXR-05</span></li>
+          </ul>
+        </div>
+        <div class="leaf"><strong>Discovery and onboarding</strong>
+          <ul>
+            <li><span class="tag low">Low</span>Tutorial cannot be reopened; no help for "report failed delivery" <span class="ev">BUG-2090, UXR-08</span></li>
+          </ul>
+        </div>
+        <div class="leaf"><strong>Shadow systems (behavioral signal)</strong>
+          <ul>
+            <li><span class="tag crit">Critical</span>WhatsApp group is the "real system" for dispatch <span class="ev">UXR-02</span></li>
+            <li><span class="tag high">High</span>Text the dispatcher instead of logging the stop <span class="ev">UXR-01</span></li>
+            <li><span class="tag high">High</span>5 of 7 drivers keep a paper manifest as backup <span class="ev">UXR-12</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. FEATURE IDEAS -->
+    <section class="branch wide" style="--accent:#7c3aed">
+      <h2>3. Feature ideas, ranked by effort vs. impact</h2>
+      <p class="why">Quadrant placement is a rough PM estimate. Top of each quadrant is the suggested order.</p>
+      <div class="quad">
+        <div class="q"><h3>Quick wins: low effort, high impact</h3>
+          <ul>
+            <li>Single-tap "Delivered" with undo, from the stop card <span class="ev">BUG-2055</span></li>
+            <li>Pin Start Route and Mark Delivered to a configurable home screen <span class="ev">BUG-2079</span></li>
+            <li>Upload retry queue with explicit success or failure confirmation <span class="ev">BUG-2061</span></li>
+            <li>Route-change push notification (partial fix for stale routes) <span class="ev">BUG-2044</span></li>
+          </ul>
+        </div>
+        <div class="q"><h3>Big bets: high effort, high impact</h3>
+          <ul>
+            <li>Offline-first driver app: cache stops, queue actions, sync on reconnect <span class="ev">BUG-2050, BUG-2031</span></li>
+            <li>Real-time dispatch channel that replaces the 8–15 min poll <span class="ev">BUG-2044</span></li>
+            <li>Local knowledge layer: saved access constraints and closures that override the optimizer <span class="ev">BUG-2068, UXR-05</span></li>
+          </ul>
+        </div>
+        <div class="q"><h3>Fill-ins: low effort, lower impact</h3>
+          <ul>
+            <li>Snap-to-stop tolerance and manual "arrived" confirmation <span class="ev">BUG-2085</span></li>
+            <li>Reopenable tutorial and searchable in-app help <span class="ev">BUG-2090</span></li>
+            <li>Dispatcher status freshness indicator (shows data age) <span class="ev">BUG-2072</span></li>
+          </ul>
+        </div>
+        <div class="q"><h3>Deprioritize: high effort, unclear payoff</h3>
+          <ul>
+            <li>More driver-facing features on the current surface (adds to the clutter) <span class="ev">UXR-11</span></li>
+            <li>Full competitor-style routing-only rebuild before core actions are fixed <span class="ev">UXR-04</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. MONETIZATION -->
+    <section class="branch" style="--accent:#d97706">
+      <h2>4. Monetization paths and tradeoffs</h2>
+      <p class="why">Pricing is an open question. Each path has a cost.</p>
+      <div class="leaf"><strong>Split SKU: lean driver seat vs. full platform</strong>
+        <ul>
+          <li>Answers the leaner-competitor threat <span class="ev">UXR-04</span></li>
+          <li>Tradeoff: may cannibalize admin-tier upsell; needs a clean feature boundary</li>
+        </ul>
+      </div>
+      <div class="leaf"><strong>Gate advanced reporting as a premium tier</strong>
+        <ul>
+          <li>Monetizes the feature buyers already value <span class="ev">UXR-10</span></li>
+          <li>Tradeoff: if reporting is the renewal reason, gating it can accelerate churn</li>
+        </ul>
+      </div>
+      <div class="leaf"><strong>Per-stop or per-route usage pricing</strong>
+        <ul>
+          <li>Scales with customer volume</li>
+          <li>Tradeoff: charges more for the usage that already produces the most friction</li>
+        </ul>
+      </div>
+      <div class="leaf"><strong>Premium routing data (closures, access maps, traffic)</strong>
+        <ul>
+          <li>Directly targets the optimizer gap <span class="ev">BUG-2068</span></li>
+          <li>Tradeoff: data licensing and maintenance cost; value depends on accuracy</li>
+        </ul>
+      </div>
+      <div class="leaf"><strong>Integrations and dispatch API</strong>
+        <ul>
+          <li>Could bring WhatsApp-style workflows into the system of record</li>
+          <li>Tradeoff: long enterprise sales cycle; benefits only land after core reliability</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 5. RETENTION -->
+    <section class="branch" style="--accent:#2563eb">
+      <h2>5. Retention risks and mitigations</h2>
+      <p class="why">Risks ordered by how directly they threaten renewal</p>
+      <div class="leaf"><strong><span class="tag crit">Critical</span>Renewal at risk from driver experience</strong>
+        <ul>
+          <li>Admin value is real but the daily experience drags adoption <span class="ev">UXR-10</span></li>
+          <li>Mitigate: track driver-level usage per account; treat it as a renewal metric</li>
+        </ul>
+      </div>
+      <div class="leaf"><strong><span class="tag high">High</span>Trust erosion from stale data</strong>
+        <ul>
+          <li>Dispatchers stop trusting the board; the app becomes a logging tool <span class="ev">BUG-2072, BUG-2044</span></li>
+          <li>Mitigate: fix sync latency first; show data age on every board</li>
+        </ul>
+      </div>
+      <div class="leaf"><strong><span class="tag high">High</span>Usage decay to shadow systems</strong>
+        <ul>
+          <li>Paper and messaging workarounds become the default <span class="ev">UXR-02, UXR-12</span></li>
+          <li>Mitigate: make the app the fastest path, not just the required one</li>
+        </ul>
+      </div>
+      <div class="leaf"><strong><span class="tag high">High</span>Loss of driver confidence after a crash</strong>
+        <ul>
+          <li>Lost routes push drivers back to paper <span class="ev">BUG-2031, UXR-03</span></li>
+          <li>Mitigate: persist route state locally on every action</li>
+        </ul>
+      </div>
+      <div class="leaf"><strong><span class="tag med">Medium</span>Slow ramp for new drivers</strong>
+        <ul>
+          <li>Week-2 drivers cannot find basic actions <span class="ev">UXR-08</span></li>
+          <li>Mitigate: in-app help and a configurable home screen</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- TENSIONS -->
+    <section class="branch wide" style="--accent:#7c3aed">
+      <h2>Strategic tensions to debate</h2>
+      <p class="why">Areas where the evidence points in two directions. Each needs a decision, not a default.</p>
+
+      <div class="flag"><h3><span class="tag tension">Debate</span>Breadth vs. focus</h3>
+        <p>The admin breadth that wins enterprise deals (UXR-10) is the same breadth that buries driver actions (UXR-11, UXR-04). Option A: split into two surfaces with separate roadmaps. Option B: keep one product and enforce a strict hierarchy for driver screens. The answer determines the pricing split in section 4.</p>
+      </div>
+      <div class="flag"><h3><span class="tag tension">Debate</span>Automation vs. driver override</h3>
+        <p>Drivers override the optimizer every day (UXR-05). Investing in a better model and investing in an override-and-learn loop are different bets. The override loop may matter more than model accuracy in the short term.</p>
+      </div>
+      <div class="flag"><h3><span class="tag tension">Debate</span>Compliance proof vs. speed of completion</h3>
+        <p>Three taps and photo retries feel slow (UXR-01, UXR-07), but proof of delivery may be a contractual or audit requirement for some customers. Cutting steps could weaken the audit trail that enterprise buyers rely on. The fix may be to make proof capture faster without removing it.</p>
+      </div>
+      <div class="flag"><h3><span class="tag tension">Debate</span>Stability work vs. feature velocity</h3>
+        <p>Two critical bugs sit in the core path, yet every release adds more buttons (UXR-11). A freeze on new driver-facing features until the top core-action and sync fixes ship is a real option, with a cost to the feature pipeline and to sales narratives.</p>
+      </div>
+      <div class="flag"><h3><span class="tag tension">Debate</span>Offline-first vs. real-time dispatch</h3>
+        <p>Offline caching (BUG-2050) and sub-minute reassignment (BUG-2044) pull the sync model in opposite directions. Conflict rules, such as whether a dispatcher reassignment overrides a driver's offline completion, need an explicit product decision before architecture work starts.</p>
+      </div>
+    </section>
+
+  </div>
+
+  <p class="note">Evidence caveats: 12 research inputs (one of them an aggregate focus group), 10 bug reports, and mostly driver and dispatcher voices with one enterprise manager. Enterprise and renewal conclusions rest on a single account voice and should be validated with more accounts.</p>
+</div>
+</body>
+</html>
