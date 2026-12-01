@@ -1,6 +1,4 @@
-Miguel Rijk
-
-# My Project: Product Management Final Project
+# My Project: Product Management Final Project, by Miguel Rijk
 
 > My final project for Product School's **Product Management** certification. One product concept, **StreamLine Spotlight** or **RouteLogic Velocity** (or my own initiative), taken from a raw problem to a launch-ready concept across six in-class labs, no homework required.
 
