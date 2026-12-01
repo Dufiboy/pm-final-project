@@ -29,7 +29,7 @@ cp "$SRC" "$DEST"
     title="${base%.html}"
     echo "- [$title](./$enc) · [View rendered](https://htmlpreview.github.io/?$REMOTE_BLOB/$enc)"
   done
-} > "$DIR/README.md"
+} > "$DIR/ASSIGNMENTS.md"
 
 cd "$REPO"
 git add 07-assignments
