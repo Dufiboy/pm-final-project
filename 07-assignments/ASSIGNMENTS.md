@@ -24,3 +24,4 @@ Product School course materials for Module 4. These links open in the course pla
 - [Module 4 - Sample PRD](https://app.productschool.com/lms/student/content/pmc.ingka%402026.1/outputs/enterprise/ingka/pmc/2026.1/Modules/Module%204%20-%20Sample%20PRD.html)
 - [Module 4 - Roadmap Builder](https://app.productschool.com/lms/student/content/pmc.ingka%402026.1/outputs/enterprise/ingka/pmc/2026.1/Modules/Module%204%20-%20Roadmap%20Builder.html)
 - [Module 4 - Example Roadmap](https://app.productschool.com/lms/student/content/pmc.ingka%402026.1/outputs/enterprise/ingka/pmc/2026.1/Modules/Module%204%20-%20Example%20Roadmap.html)
+- [Module 4 - PRD Builder](https://app.productschool.com/lms/student/content/pmc.ingka%402026.1/outputs/enterprise/ingka/pmc/2026.1/Modules/Module%204%20-%20PRD%20Builder.html)
