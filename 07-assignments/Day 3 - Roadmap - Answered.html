@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RouteLogic Velocity Roadmap</title>
+<style>
+  :root {
+    --bg: #0f1420; --panel: #161d2c; --card: #1d2639; --border: #2a3550;
+    --text: #e6eaf2; --muted: #8b95a8; --accent: #f5c04a;
+    --qw: #2f9e6b; --mp: #3b6fd8; --fi: #6b7486; --ts: #b8475a;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 14px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; padding: 28px 20px 60px; }
+  header { max-width: 1280px; margin: 0 auto 24px; }
+  .brand { display: inline-block; background: var(--accent); color: #1a1a1a; font-weight: 700; padding: 4px 12px; border-radius: 999px; font-size: 12px; letter-spacing: .04em; text-transform: uppercase; }
+  h1 { margin: 10px 0 4px; font-size: 26px; }
+  .team { color: var(--muted); margin: 0; }
+  .lanes { max-width: 1280px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+  .lane { background: var(--panel); border: 1px solid var(--border); border-radius: 14px; padding: 16px; min-height: 240px; }
+  .lane h2 { font-size: 15px; margin: 0; letter-spacing: .06em; text-transform: uppercase; }
+  .lane .desc { color: var(--muted); font-size: 12.5px; margin: 2px 0 14px; }
+  .lane.now { border-top: 4px solid var(--qw); }
+  .lane.next { border-top: 4px solid var(--mp); }
+  .lane.later { border-top: 4px solid var(--fi); }
+  .card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; margin-bottom: 10px; cursor: pointer; }
+  .card:hover { border-color: #3d4a6b; }
+  .card-head { display: flex; justify-content: space-between; gap: 8px; align-items: flex-start; }
+  .card-id { color: var(--muted); font-size: 12px; font-family: ui-monospace, Menlo, monospace; }
+  .card-name { font-weight: 650; margin: 2px 0 6px; }
+  .badge { font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 999px; color: #fff; white-space: nowrap; }
+  .badge.qw { background: var(--qw); } .badge.mp { background: var(--mp); }
+  .badge.fi { background: var(--fi); } .badge.ts { background: var(--ts); }
+  .rationale { color: var(--muted); font-size: 13px; display: none; margin-top: 6px; }
+  .card.open .rationale { display: block; }
+  .move { margin-top: 8px; display: none; }
+  .card.open .move { display: block; }
+  select { background: var(--bg); color: var(--text); border: 1px solid var(--border); border-radius: 8px; padding: 4px 8px; font: inherit; }
+  .empty { color: var(--muted); font-size: 13px; font-style: italic; }
+  .unplaced { max-width: 1280px; margin: 20px auto 0; background: var(--panel); border: 1px dashed var(--border); border-radius: 14px; padding: 16px; }
+  .unplaced h2 { font-size: 15px; margin: 0 0 10px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+  .cut { max-width: 1280px; margin: 20px auto 0; background: var(--panel); border: 1px solid var(--border); border-radius: 14px; padding: 16px; }
+  .cut h2 { font-size: 15px; margin: 0 0 10px; text-transform: uppercase; letter-spacing: .06em; color: var(--ts); }
+  .hint { max-width: 1280px; margin: 14px auto 0; color: var(--muted); font-size: 12.5px; }
+</style>
+</head>
+<body>
+<header>
+  <span class="brand">RouteLogic Velocity</span>
+  <h1>Velocity Roadmap</h1>
+  <p class="team">Team: 2 engineers · 1 designer · 1 CS lead</p>
+</header>
+
+<div class="lanes">
+  <section class="lane now">
+    <h2>Now</h2>
+    <p class="desc">Pilot (4 weeks, 3 accounts)</p>
+    <div id="lane-now"></div>
+  </section>
+  <section class="lane next">
+    <h2>Next</h2>
+    <p class="desc">GA Release (weeks 5–8)</p>
+    <div id="lane-next"></div>
+  </section>
+  <section class="lane later">
+    <h2>Later</h2>
+    <p class="desc">Backlog</p>
+    <div id="lane-later"></div>
+  </section>
+</div>
+
+<div class="unplaced">
+  <h2>Not yet placed</h2>
+  <div id="lane-unplaced"></div>
+</div>
+
+<div class="cut">
+  <h2>Cut List</h2>
+  <div id="lane-cut"></div>
+</div>
+
+<p class="hint">Click a card to see its rationale and move it to another lane.</p>
+
+<script>
+  var QUAD = {
+    qw: { label: "Quick Win", cls: "qw" },
+    mp: { label: "Major Project", cls: "mp" },
+    fi: { label: "Fill-In", cls: "fi" },
+    ts: { label: "Time Sinker", cls: "ts" }
+  };
+
+  var features = [
+    { id: "B3", name: "Shift Handoff Wizard", quad: "qw", lane: "now",
+      rationale: "Moves handoff completion from 31% to 45% directly, and removes the steps that send coordinators back to WhatsApp." },
+    { id: "B1", name: "One-Click Compliance Checklist", quad: "mp", lane: "next",
+      rationale: "Goes at the 14.6-min compliance step. Every compliance field stays required to protect the completeness guardrail." },
+    { id: "B5", name: "Step Progress Indicator", quad: "fi", lane: "later",
+      rationale: "Cheap, but does not move the anchors on its own. Fold into B3 only if nearly free." },
+    { id: "B7", name: "Contextual AI ETA Display", quad: "fi", lane: "later",
+      rationale: "Adoption is 11% and it touches neither the handoff metric nor the compliance step." },
+    { id: "B9", name: "Compliance Audit Trail Export", quad: "fi", lane: "later",
+      rationale: "Serves audit and sales needs, not coordinator handoff or compliance speed." },
+    { id: "B10", name: "In-App Coordinator Training", quad: "fi", lane: "later",
+      rationale: "The coordinator's problem is time lost to compliance, not learning the product." },
+    { id: "B4", name: "Mobile-First Coordinator Dashboard", quad: "ts", lane: "cut",
+      rationale: "A full redesign that cannot land in 4 weeks with 2 engineers. The problem is the compliance step, not the layout." },
+    { id: "B6", name: "Driver Alert Notifications", quad: "ts", lane: "cut",
+      rationale: "Notifies drivers rather than coordinators, and push infrastructure would consume pilot time." },
+    { id: "B8", name: "Fleet Analytics Manager View", quad: "ts", lane: "cut",
+      rationale: "Serves executives rather than the persona, and is the most expensive item on the list." },
+    { id: "B2", name: "Smart Daily Report Auto-Fill", quad: "ts", lane: "unplaced",
+      rationale: "Not placed in the finalized list. AI-generated content in compliance records adds guardrail risk without touching handoff." }
+  ];
+
+  var LANES = [
+    { key: "now", el: "lane-now" },
+    { key: "next", el: "lane-next" },
+    { key: "later", el: "lane-later" },
+    { key: "unplaced", el: "lane-unplaced" },
+    { key: "cut", el: "lane-cut" }
+  ];
+  var OPTIONS = [
+    { key: "now", label: "Now" },
+    { key: "next", label: "Next" },
+    { key: "later", label: "Later" },
+    { key: "cut", label: "Cut" },
+    { key: "unplaced", label: "Unplaced" }
+  ];
+
+  function makeCard(f) {
+    var card = document.createElement("div");
+    card.className = "card";
+    card.addEventListener("click", function (e) {
+      if (e.target.tagName === "SELECT") return;
+      card.classList.toggle("open");
+    });
+
+    var head = document.createElement("div");
+    head.className = "card-head";
+    var idEl = document.createElement("span");
+    idEl.className = "card-id";
+    idEl.textContent = f.id;
+    var badge = document.createElement("span");
+    badge.className = "badge " + QUAD[f.quad].cls;
+    badge.textContent = QUAD[f.quad].label;
+    head.appendChild(idEl);
+    head.appendChild(badge);
+
+    var name = document.createElement("div");
+    name.className = "card-name";
+    name.textContent = f.name;
+
+    var rat = document.createElement("div");
+    rat.className = "rationale";
+    rat.textContent = f.rationale;
+
+    var move = document.createElement("div");
+    move.className = "move";
+    var sel = document.createElement("select");
+    OPTIONS.forEach(function (o) {
+      var opt = document.createElement("option");
+      opt.value = o.key;
+      opt.textContent = "Move to: " + o.label;
+      if (o.key === f.lane) opt.selected = true;
+      sel.appendChild(opt);
+    });
+    sel.addEventListener("change", function () {
+      f.lane = sel.value;
+      render();
+    });
+    move.appendChild(sel);
+
+    card.appendChild(head);
+    card.appendChild(name);
+    card.appendChild(rat);
+    card.appendChild(move);
+    return card;
+  }
+
+  function render() {
+    LANES.forEach(function (l) {
+      var container = document.getElementById(l.el);
+      container.innerHTML = "";
+      var items = features.filter(function (f) { return f.lane === l.key; });
+      if (items.length === 0) {
+        var empty = document.createElement("div");
+        empty.className = "empty";
+        empty.textContent = "No items";
+        container.appendChild(empty);
+      }
+      items.forEach(function (f) { container.appendChild(makeCard(f)); });
+    });
+  }
+
+  render();
+</script>
+</body>
+</html>
