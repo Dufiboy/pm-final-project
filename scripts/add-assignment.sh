@@ -23,11 +23,17 @@ cp "$SRC" "$DEST"
   echo
   echo "Click a file name to open it on GitHub. Click **View rendered** to see the page as it looks."
   echo
-  for f in "$DIR"/*.html; do
+  for f in "$DIR"/*.html "$DIR"/*.md; do
+    [ -e "$f" ] || continue
     base="$(basename "$f")"
+    [ "$base" = "ASSIGNMENTS.md" ] && continue
     enc="${base// /%20}"
-    title="${base%.html}"
-    echo "- [$title](./$enc) · [View rendered](https://htmlpreview.github.io/?$REMOTE_BLOB/$enc)"
+    title="${base%.*}"
+    if [ "${base##*.}" = "html" ]; then
+      echo "- [$title](./$enc) · [View rendered](https://htmlpreview.github.io/?$REMOTE_BLOB/$enc)"
+    else
+      echo "- [$title](./$enc)"
+    fi
   done
 } > "$DIR/ASSIGNMENTS.md"
 
