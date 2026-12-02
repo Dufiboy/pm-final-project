@@ -17,6 +17,10 @@ Each day builds on the one before. Day 3 is the reference pattern: each answered
 
 - **Strategic discovery mindmap (RouteLogic)**: [Day 1 - Strategic Discovery Map.html](./Day%201%20-%20Strategic%20Discovery%20Map.html) · [View rendered](https://htmlpreview.github.io/?https://github.com/Dufiboy/pm-final-project/blob/main/07-assignments/Day%201%20-%20Strategic%20Discovery%20Map.html)
 - **Problem hook and value proposition (answered)**: [Day 1 - Problem Hook and Value Proposition - Answered.md](./Day%201%20-%20Problem%20Hook%20and%20Value%20Proposition%20-%20Answered.md)
+- **Strategic discovery map (answered)**: [Day 1 - Strategic Discovery Map - Answered.md](./Day%201%20-%20Strategic%20Discovery%20Map%20-%20Answered.md). Answers from three prompt runs.
+- **Side exercise: water mindmaps** (not part of the main sequence). These are the Module 1 mindmap prompts run on a water-tracking app, shown as visual maps for comparison.
+  - Prompt 1, shallow: [Day 1 - Water Mindmap - Prompt 1 (shallow).html](./Day%201%20-%20Water%20Mindmap%20-%20Prompt%201%20%28shallow%29.html) · [View rendered](https://htmlpreview.github.io/?https://github.com/Dufiboy/pm-final-project/blob/main/07-assignments/Day%201%20-%20Water%20Mindmap%20-%20Prompt%201%20%28shallow%29.html)
+  - Prompt 3, strategic: [Day 1 - Water Mindmap - Prompt 3 (strategic).html](./Day%201%20-%20Water%20Mindmap%20-%20Prompt%203%20%28strategic%29.html) · [View rendered](https://htmlpreview.github.io/?https://github.com/Dufiboy/pm-final-project/blob/main/07-assignments/Day%201%20-%20Water%20Mindmap%20-%20Prompt%203%20%28strategic%29.html)
 
 ## Day 2
 
