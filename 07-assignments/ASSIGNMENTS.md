@@ -26,6 +26,7 @@ Each day builds on the one before. Day 3 is the reference pattern: each answered
 
 - **Hypothesis exercise, RouteLogic Velocity**: [Day 2 - Hypothesis Exercise - RouteLogic Velocity.md](./Day%202%20-%20Hypothesis%20Exercise%20-%20RouteLogic%20Velocity.md). Three snapshots, each with its reflection, then the hypothesis.
 - **Hypothesis and metrics (answered)**: [Day 2 - Hypothesis and Metrics - Answered.md](./Day%202%20-%20Hypothesis%20and%20Metrics%20-%20Answered.md). The final hypothesis and success metrics. The template it answers is in [03-analytics/hypothesis-and-metrics.md](../03-analytics/hypothesis-and-metrics.md).
+- **Competitive and journey map (answered)**: [Day 2 - Competitive and Journey Map - Answered.md](./Day%202%20-%20Competitive%20and%20Journey%20Map%20-%20Answered.md). The persona, friction, workarounds, process, and journey table. Drafted from the research; competitors still need research.
 
 ## Day 3
 
