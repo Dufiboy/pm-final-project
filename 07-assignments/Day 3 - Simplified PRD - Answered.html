@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shift Handoff Wizard, Simplified PRD</title>
+<style>
+  :root {
+    --bg: #0b1626; --panel: #12233a; --border: #1f3550;
+    --text: #e6eef8; --muted: #8aa0b8; --heading: #5ee0f0; --sub: #7fd8e8;
+    --accent: #2fd49a; --warn: #f5c04a;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif; padding: 28px 16px 60px; }
+  .doc { max-width: 860px; margin: 0 auto; background: var(--panel); border: 1px solid var(--border); border-radius: 16px; padding: 32px 36px; }
+  .eyebrow { color: var(--heading); font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; margin: 0 0 8px; }
+  h1 { font-size: 30px; line-height: 1.2; margin: 0 0 10px; }
+  .meta { font-family: ui-monospace, Menlo, monospace; font-size: 13px; color: var(--muted); margin: 0 0 6px; }
+  hr { border: 0; border-top: 1px solid var(--border); margin: 24px 0; }
+  h2 { font-size: 22px; margin: 8px 0 14px; }
+  h3 { font-size: 15px; text-transform: uppercase; letter-spacing: .08em; color: var(--sub); margin: 22px 0 8px; }
+  p { margin: 0 0 10px; }
+  ul { margin: 0 0 8px; padding-left: 22px; }
+  li { margin: 4px 0; }
+  .label { color: var(--muted); font-size: 13px; }
+  .placeholder { color: var(--warn); font-style: italic; }
+  .step { background: var(--bg); border: 1px solid var(--border); border-left: 4px solid var(--accent); border-radius: 10px; padding: 10px 14px; margin: 6px 0; }
+  .scope { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-top: 8px; }
+  .scope div { background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; }
+  .scope strong { display: block; margin-bottom: 4px; }
+  .hook { background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; font-family: ui-monospace, Menlo, monospace; font-size: 13px; color: var(--accent); margin-top: 10px; }
+  .note { color: var(--muted); font-size: 13px; font-style: italic; margin-top: 18px; }
+</style>
+</head>
+<body>
+<main class="doc">
+  <p class="eyebrow">Module 4 · Lab 2 · Simplified PRD</p>
+  <h1>Shift Handoff Wizard, Simplified PRD</h1>
+  <p class="meta">RouteLogic · Author: Me · Status: Draft · Target: High-Fidelity Prototype</p>
+  <p class="meta">Persona: Fleet coordinator (dispatcher)</p>
+
+  <hr>
+
+  <h2>1 · The Big Picture</h2>
+
+  <h3>Vision</h3>
+  <p>To eliminate off-platform shift handoffs by letting coordinators close the shift in the app in minutes.</p>
+
+  <h3>Press release</h3>
+  <p class="placeholder">Not yet written. The builder asks for one to two paragraphs on how this feature solves the moment of misery.</p>
+
+  <h3>Success metrics</h3>
+  <p><strong>Primary:</strong> Shift-handoff completion, 31% → 45% in 6 weeks.</p>
+  <p><strong>Guardrail:</strong> Compliance check completeness must not drop.</p>
+
+  <hr>
+
+  <h2>2 · The Details</h2>
+
+  <h3>User stories</h3>
+  <ul>
+    <li>As a fleet coordinator, I want to close my shift in one guided flow, so that I stop sending the handoff in WhatsApp.</li>
+    <li>As a fleet coordinator, I want my day's routes and compliance status on one screen, so that I know what to hand off.</li>
+    <li>As a fleet coordinator, I want to confirm a handoff summary in one tap, so that the next shift has the same information.</li>
+  </ul>
+
+  <h3>Screens to build (exactly three)</h3>
+  <ul>
+    <li><strong>Entry point:</strong> today's routes, their status, and a "Start handoff" button.</li>
+    <li><strong>Feature core:</strong> the handoff checklist, with open stops and the required compliance fields.</li>
+    <li><strong>Confirmation:</strong> the completed summary and a record of who handed off and when.</li>
+  </ul>
+
+  <h3>Functional requirements</h3>
+  <ul>
+    <li>The system must pre-fill route counts and open stops from the day's assignments.</li>
+    <li>The system must block submission until every required compliance field is complete.</li>
+    <li>The system must save handoff progress if the coordinator leaves mid-flow, and resume it on return.</li>
+    <li>The system must record the coordinator's ID and the handoff time.</li>
+    <li>The system must keep the existing compliance field definitions unchanged.</li>
+  </ul>
+
+  <h3>Smart behaviors (situation → outcome)</h3>
+  <div class="step">If a route has an open stop → flag it before submission.</div>
+  <div class="step">If a compliance field is empty → keep Submit disabled and name the field.</div>
+  <div class="step">If the coordinator leaves mid-flow → save progress and resume on return.</div>
+
+  <h3>Technical constraints</h3>
+  <ul>
+    <li>No new external API calls.</li>
+    <li>Reuse the existing compliance checklist; don't change its fields.</li>
+    <li>No new database tables for the prototype.</li>
+  </ul>
+
+  <hr>
+
+  <h2>3 · The Logistics</h2>
+
+  <h3>Features out</h3>
+  <ul>
+    <li>Driver alert notifications (B6)</li>
+    <li>Fleet manager analytics view (B8)</li>
+    <li>Contextual AI ETA display (B7)</li>
+    <li>Smart daily report auto-fill (B2)</li>
+    <li>Mobile-first dashboard redesign (B4)</li>
+  </ul>
+
+  <h3>Edge cases &amp; safety guard</h3>
+  <ul>
+    <li><strong>Empty required field:</strong> block Submit and name the missing field.</li>
+    <li><strong>No signal mid-handoff:</strong> save progress on the device and sync on reconnect (the offline problem in BUG-2050).</li>
+    <li><strong>Safety:</strong> never fill compliance values automatically, and never submit without the coordinator's confirmation.</li>
+  </ul>
+
+  <h3>Decision log</h3>
+  <ul>
+    <li>Chose a guided handoff over a dashboard redesign, because the time loss is in the compliance step, not the layout.</li>
+    <li>Kept compliance fields manual rather than AI pre-filled, because AI-generated compliance records add guardrail risk.</li>
+  </ul>
+
+  <h3>Evals</h3>
+  <ul>
+    <li><strong>Accuracy:</strong> the handoff summary matches the day's assignments in at least 95% of test shifts.</li>
+    <li><strong>Time-on-task:</strong> the handoff completes in 4.5 minutes or less, the builder's benchmark, during the pilot.</li>
+    <li><strong>Safety:</strong> zero handoffs submitted with a missing required compliance field.</li>
+  </ul>
+
+  <hr>
+
+  <h2>MoSCoW scope</h2>
+  <div class="scope">
+    <div><strong>Must</strong>A guided handoff flow, a handoff summary built from the day's assignments, and required compliance fields.</div>
+    <div><strong>Should</strong>A progress indicator (B5), if it's nearly free.</div>
+    <div><strong>Could</strong>Export of the handoff summary (B9).</div>
+    <div><strong>Won't (now)</strong>Driver alerts (B6), the manager dashboard (B8), and AI ETAs (B7).</div>
+  </div>
+
+  <h3>Builder hook</h3>
+  <div class="hook">Build a working prototype based on this PRD. Use the User Story as the core flow, Functional Requirements as build constraints, and prioritize speed and clarity over visual complexity.</div>
+
+  <p class="note">Written from the Simplified PRD Markdown in this folder. Same content, laid out in the Product School sample's structure.</p>
+</main>
+</body>
+</html>
