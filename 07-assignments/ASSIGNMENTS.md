@@ -2,6 +2,18 @@
 
 Checklist for Days 1 to 3. A ticked box is done; an open box is still to do. Click a file name to open it on GitHub. **View rendered** shows the page as it looks.
 
+## How the exercises connect
+
+Each one builds on the one before it:
+
+1. Strategic discovery map: the risks and jobs
+2. Problem hook: built on 1
+3. Hypothesis exercise: the data snapshots, built on 2
+4. Hypothesis and metrics: the hypothesis, built on 3
+5. Roadmap: the Now / Next / Later lanes, built on 4
+6. Simplified PRD: the Now feature in detail, built on 5
+7. PRD sprint: built on 5 and 6
+
 ## Day 1
 
 - [x] [Strategic discovery mindmap (RouteLogic)](./Day%201%20-%20Strategic%20Discovery%20Map.html) · [View rendered](https://htmlpreview.github.io/?https://github.com/Dufiboy/pm-final-project/blob/main/07-assignments/Day%201%20-%20Strategic%20Discovery%20Map.html)
