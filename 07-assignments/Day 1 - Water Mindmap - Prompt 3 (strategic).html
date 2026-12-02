@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Water Tracker Mind Map, Prompt 3 (strategic)</title>
+<style>
+  :root {
+    --bg: #f3f8f9; --surface: #ffffff; --fg: #12313a; --muted: #4f6b74;
+    --accent: #1d7f94; --accent-soft: #d6ecf1; --line: #a9c9d0; --warn: #b5562a;
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #0e1d22; --surface: #152a31; --fg: #e3f1f4; --muted: #9bbcc4;
+      --accent: #5cc3d6; --accent-soft: #1d3d46; --line: #34575f; --warn: #e8906a;
+      color-scheme: dark;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--fg); font: 15px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; padding: 2.5rem 16px; }
+  .wrap { max-width: 1100px; margin: 0 auto; }
+  header { text-align: center; margin-bottom: 2rem; }
+  header h1 { font-size: clamp(1.6rem, 4vw, 2.4rem); margin: 0 0 .4rem; }
+  header p { color: var(--muted); margin: 0; }
+  .hub { margin: 0 auto 1.5rem; max-width: 420px; background: var(--accent); color: #fff; border-radius: 16px; padding: 1.1rem 1.25rem; text-align: center; font-size: 1.2rem; font-weight: 600; }
+  .hub small { display: block; font-weight: 400; font-size: .9rem; opacity: .9; margin-top: .2rem; }
+  .branches { display: grid; grid-template-columns: 1fr; gap: 1rem; }
+  @media (min-width: 720px) { .branches { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .branch { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 1rem 1.1rem 1.1rem; min-width: 0; }
+  .branch.wide { grid-column: 1 / -1; }
+  .branch h2 { font-size: 1.05rem; margin: 0 0 .6rem; color: var(--accent); display: flex; align-items: center; gap: .5rem; }
+  .branch h2::before { content: ""; width: .6rem; height: .6rem; border-radius: 50%; background: var(--accent); flex: none; }
+  .branch h3 { font-size: .85rem; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin: .9rem 0 .3rem; }
+  .branch ul { list-style: none; margin: 0; padding: 0 0 0 .9rem; border-left: 2px solid var(--accent-soft); display: grid; gap: .4rem; }
+  .branch li { min-width: 0; overflow-wrap: anywhere; }
+  .branch li span { color: var(--muted); font-size: .9rem; }
+  .tension { border: 1px dashed var(--warn); border-radius: 10px; padding: .6rem .8rem; margin-top: .5rem; }
+  .tension strong { color: var(--warn); }
+  .note { color: var(--muted); font-size: .85rem; margin-top: 1.5rem; text-align: center; }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Water Tracker Mind Map</h1>
+    <p>Prompt 3 (strategic): built around jobs, friction, ranked features, monetization, retention, and tensions</p>
+  </header>
+
+  <div class="hub">Water-tracking app for forgetful, busy adults (25–40)<small>who know they should drink more</small></div>
+
+  <div class="branches">
+
+    <section class="branch">
+      <h2>1 · Core jobs-to-be-done</h2>
+      <ul>
+        <li><strong>J1 (must):</strong> "Remind me at the right moment, without me having to think about it"</li>
+        <li><strong>J2 (must):</strong> "Make logging a sip take under 3 seconds"</li>
+        <li><strong>J3:</strong> "Tell me if I'm on track today, in plain language"</li>
+        <li><strong>J4:</strong> "Fit hydration around my day" (meetings, travel, workouts, caffeine)</li>
+        <li><strong>J5 (secondary):</strong> "Help me feel better" (energy, headaches, focus). Weak evidence</li>
+      </ul>
+    </section>
+
+    <section class="branch">
+      <h2>2 · Key friction points</h2>
+      <ul>
+        <li>Out of sight, out of mind: the bottle is on the desk, and nothing prompts the user</li>
+        <li>Logging fatigue: manual entry feels like admin, so users stop logging</li>
+        <li>Notification fatigue: generic "Drink water!" reminders get muted within a week</li>
+        <li>Goal anxiety: a fixed 2L target feels arbitrary, so users ignore it or feel guilty</li>
+        <li>Catch-up trap: a missed morning becomes an impossible afternoon deficit</li>
+        <li>Time-of-day mismatch: reminders land during calls and deadlines</li>
+        <li>Unit friction: cups, ounces, ml, and "how big is my bottle"</li>
+      </ul>
+    </section>
+
+    <section class="branch wide">
+      <h2>3 · Feature ideas, ranked by effort vs. impact</h2>
+      <h3>Quick wins (low effort, high impact)</h3>
+      <ul>
+        <li>One-tap logging from the home screen or lock-screen widget, with a saved default bottle size</li>
+        <li>Smart but simple reminders: interval, plus "snooze if I just logged"</li>
+        <li>Daily target set by a few questions (weight, activity, climate), with an easy override</li>
+        <li>Calendar-aware reminders that skip or defer during meetings <span>(medium effort)</span></li>
+        <li>Plain-language daily summary: "You are 300 ml behind. One glass before 3pm closes the gap."</li>
+      </ul>
+      <h3>Bigger bets (higher effort, high impact)</h3>
+      <ul>
+        <li>Catch-up plan that spreads a deficit across the remaining hours, instead of guilt</li>
+        <li>Home-screen and watch complications for glanceable progress</li>
+        <li>Passive logging via smart bottles or Apple Health / Health Connect reads</li>
+        <li>Adaptive reminder timing learned from logging behavior</li>
+      </ul>
+      <h3>Nice to have · Deprioritize</h3>
+      <ul>
+        <li>Streaks and badges (see tension A) · social challenges · recipes · detailed dashboards</li>
+        <li><strong>Deprioritize:</strong> full nutrition tracking, custom AI coaching, or a broad wellness suite. This drifts from the core job</li>
+      </ul>
+    </section>
+
+    <section class="branch">
+      <h2>4 · Monetization paths and tradeoffs</h2>
+      <ul>
+        <li><strong>Freemium:</strong> paid advanced reminders, calendar sync, widgets. <span>Free tier must still solve J1 and J2</span></li>
+        <li><strong>One-time purchase:</strong> trusted, but no recurring revenue for ongoing sync work</li>
+        <li><strong>Subscription with trial:</strong> higher revenue per user, but price-sensitive users dislike aggressive paywalls</li>
+        <li><strong>Employer or insurer channel:</strong> strong distribution, but long sales cycle and privacy scrutiny</li>
+        <li><strong>Smart bottle bundles or affiliate sales:</strong> ties the app to one device</li>
+        <li><strong>Key risk:</strong> monetizing the reminder itself (charging to unmute, ads in notifications) destroys trust</li>
+      </ul>
+    </section>
+
+    <section class="branch">
+      <h2>5 · Retention risks and mitigations</h2>
+      <ul>
+        <li><strong>Novelty fades in weeks 2–4:</strong> build the loop around one-tap logging</li>
+        <li><strong>A missed day triggers guilt:</strong> forgiving streaks, rest days, catch-up plans</li>
+        <li><strong>Notification fatigue:</strong> cap reminders per day, learn from snoozes, quiet hours</li>
+        <li><strong>Target hit, no reason to return:</strong> shift toward consistency ("steady all week")</li>
+        <li><strong>Feels like nagging by month 3:</strong> periodic check-ins to adjust target and intensity</li>
+        <li><strong>Privacy concerns:</strong> request permissions in context, store data on-device where possible</li>
+      </ul>
+    </section>
+
+    <section class="branch wide">
+      <h2>Strategic tensions to debate</h2>
+      <div class="tension"><strong>A · Gamification vs. trust:</strong> streaks increase engagement but can create guilt and churn.</div>
+      <div class="tension"><strong>B · Reminders vs. respect:</strong> more reminders solve forgetting but annoy busy users. Fewer, smarter reminders may slow early habit formation.</div>
+      <div class="tension"><strong>C · Manual logging vs. passive capture:</strong> manual builds self-awareness; passive reduces friction but adds hardware and data complexity.</div>
+      <div class="tension"><strong>D · Free core vs. paywall:</strong> too limited and users never reach the value moment; too generous and conversion suffers.</div>
+      <div class="tension"><strong>E · Generic vs. personalized target:</strong> personalized is more defensible but adds onboarding friction.</div>
+      <div class="tension"><strong>F · Wellness vs. health claims:</strong> claiming energy, skin, or focus benefits drives acquisition but raises regulatory and credibility risk.</div>
+      <div class="tension"><strong>G · Employer channel vs. direct consumer:</strong> distribution gains, but a different user and different priorities.</div>
+    </section>
+
+    <section class="branch wide">
+      <h2>Discovery sprint suggestions</h2>
+      <ul>
+        <li>Validate the forgetting moment: interview 8–12 target users about when and why they forget</li>
+        <li>Test one-tap logging against a reminder-only prototype to see which drives the first two weeks</li>
+        <li>Run a pricing and paywall test on the trial experience before committing to a model</li>
+        <li>Check the regulatory and privacy posture before any health-claim copy goes live</li>
+      </ul>
+    </section>
+
+  </div>
+
+  <p class="note">Prompt 3 output, shown as a visual map for comparison with Prompt 1. Not validated against user research.</p>
+</div>
+</body>
+</html>
