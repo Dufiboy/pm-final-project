@@ -1,0 +1,228 @@
+<!doctype html>
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>Water Tracker Mind Map</title>
+<style>
+:root {
+  /* Layout: a central hub with seven branches, stacked on phones, a grid on wide screens. */
+  --bg: #f3f8f9;
+  --surface: #ffffff;
+  --fg: #12313a;
+  --muted: #4f6b74;
+  --accent: #1d7f94;
+  --accent-soft: #d6ecf1;
+  --line: #a9c9d0;
+  --font-display: "Space Grotesk", "Helvetica Neue", Arial, sans-serif;
+  --font-body: Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0e1d22;
+    --surface: #152a31;
+    --fg: #e3f1f4;
+    --muted: #9bbcc4;
+    --accent: #5cc3d6;
+    --accent-soft: #1d3d46;
+    --line: #34575f;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0e1d22;
+  --surface: #152a31;
+  --fg: #e3f1f4;
+  --muted: #9bbcc4;
+  --accent: #5cc3d6;
+  --accent-soft: #1d3d46;
+  --line: #34575f;
+  color-scheme: dark;
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-body);
+  line-height: 1.5;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 2.5rem;
+}
+.wrap { max-width: 1100px; margin: 0 auto; }
+header { text-align: center; margin-bottom: 2rem; }
+header h1 {
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 4vw, 2.6rem);
+  margin: 0 0 0.4rem;
+  text-wrap: balance;
+}
+header p { color: var(--muted); margin: 0; }
+
+.hub {
+  margin: 0 auto 1.5rem;
+  max-width: 320px;
+  background: var(--accent);
+  color: #ffffff;
+  border-radius: 16px;
+  padding: 1.1rem 1.25rem;
+  text-align: center;
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 600;
+  position: relative;
+}
+.hub small {
+  display: block;
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: 0.85rem;
+  opacity: 0.9;
+  margin-top: 0.2rem;
+}
+.hub::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 100%;
+  width: 2px;
+  height: 1.5rem;
+  background: var(--line);
+}
+
+.branches {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+  position: relative;
+}
+@media (min-width: 720px) {
+  .branches { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 1040px) {
+  .branches { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+.branch {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 1rem 1.1rem 1.1rem;
+  min-width: 0;
+}
+.branch h2 {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  margin: 0 0 0.6rem;
+  color: var(--accent);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.branch h2::before {
+  content: "";
+  width: 0.6rem;
+  height: 0.6rem;
+  border-radius: 50%;
+  background: var(--accent);
+  flex: none;
+}
+.branch ul {
+  list-style: none;
+  margin: 0;
+  padding: 0 0 0 0.9rem;
+  border-left: 2px solid var(--accent-soft);
+  display: grid;
+  gap: 0.45rem;
+}
+.branch li { min-width: 0; overflow-wrap: anywhere; }
+.branch li strong { font-weight: 600; }
+.branch li span { color: var(--muted); font-size: 0.9rem; }
+
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+
+<div class="wrap">
+  <header>
+    <h1>Water Tracker Mind Map</h1>
+    <p>How the app is organized, from logging a glass to long-term insights.</p>
+  </header>
+
+  <div class="hub">
+    Water Tracker
+    <small>Stay hydrated, one glass at a time</small>
+  </div>
+
+  <div class="branches">
+    <section class="branch">
+      <h2>Logging</h2>
+      <ul>
+        <li><strong>Quick add</strong> <span>one tap for preset sizes (glass, bottle, cup)</span></li>
+        <li><strong>Custom amount</strong> <span>any volume with a slider or keypad</span></li>
+        <li><strong>Drink types</strong> <span>water, tea, coffee, sparkling, with hydration factors</span></li>
+        <li><strong>Undo and edit</strong> <span>fix a wrong entry or delete it</span></li>
+        <li><strong>Home widgets</strong> <span>log from the lock screen or home screen</span></li>
+      </ul>
+    </section>
+
+    <section class="branch">
+      <h2>Goals</h2>
+      <ul>
+        <li><strong>Daily target</strong> <span>set manually or calculated from body data</span></li>
+        <li><strong>Calculator</strong> <span>weight, activity level, and climate</span></li>
+        <li><strong>Day profiles</strong> <span>higher targets on workout or hot days</span></li>
+        <li><strong>Weekly goal</strong> <span>average intake across the week</span></li>
+      </ul>
+    </section>
+
+    <section class="branch">
+      <h2>Reminders</h2>
+      <ul>
+        <li><strong>Smart schedule</strong> <span>nudges spread across waking hours</span></li>
+        <li><strong>Behind-pace alerts</strong> <span>only when intake falls below the curve</span></li>
+        <li><strong>Quiet hours</strong> <span>no alerts while sleeping or in focus mode</span></li>
+        <li><strong>Snooze</strong> <span>delay a reminder by 15, 30, or 60 minutes</span></li>
+      </ul>
+    </section>
+
+    <section class="branch">
+      <h2>Insights</h2>
+      <ul>
+        <li><strong>Today ring</strong> <span>progress toward the daily target</span></li>
+        <li><strong>Weekly chart</strong> <span>bars for each day with the target line</span></li>
+        <li><strong>Streaks</strong> <span>consecutive days meeting the goal</span></li>
+        <li><strong>Trends</strong> <span>monthly averages and best and worst days</span></li>
+        <li><strong>Export</strong> <span>CSV download of the full history</span></li>
+      </ul>
+    </section>
+
+    <section class="branch">
+      <h2>Integrations</h2>
+      <ul>
+        <li><strong>Health apps</strong> <span>two-way sync with Apple Health or Google Fit</span></li>
+        <li><strong>Weather</strong> <span>raise the target on hot or humid days</span></li>
+        <li><strong>Smart bottles</strong> <span>import logs automatically</span></li>
+        <li><strong>Watch app</strong> <span>log and view progress from the wrist</span></li>
+      </ul>
+    </section>
+
+    <section class="branch">
+      <h2>Motivation</h2>
+      <ul>
+        <li><strong>Badges</strong> <span>milestones such as first week or 100 days</span></li>
+        <li><strong>Friends</strong> <span>opt-in streak challenges with a small group</span></li>
+        <li><strong>Share card</strong> <span>send a progress image without personal data</span></li>
+      </ul>
+    </section>
+
+    <section class="branch">
+      <h2>Settings and privacy</h2>
+      <ul>
+        <li><strong>Units</strong> <span>milliliters or fluid ounces</span></li>
+        <li><strong>Profile</strong> <span>body data used only for the goal calculator</span></li>
+        <li><strong>Privacy</strong> <span>health data stays on the device unless synced</span></li>
+        <li><strong>Accessibility</strong> <span>large text, VoiceOver, and reduced motion</span></li>
+        <li><strong>Backup</strong> <span>cloud backup and restore on a new device</span></li>
+      </ul>
+    </section>
+  </div>
+</div>
