@@ -4,7 +4,7 @@ Each assignment is listed by Day. Click a file name to see it on GitHub. Where t
 
 ## Day 1
 
-- **Strategic discovery mindmap (RouteLogic)**: [Day 1 - exercise 1.html](./Day%201%20-%20exercise%201.html) · [View rendered](https://htmlpreview.github.io/?https://github.com/Dufiboy/pm-final-project/blob/main/07-assignments/Day%201%20-%20exercise%201.html)
+- **Strategic discovery mindmap (RouteLogic)**: [Day 1 - Strategic Discovery Map.html](./Day%201%20-%20Strategic%20Discovery%20Map.html) · [View rendered](https://htmlpreview.github.io/?https://github.com/Dufiboy/pm-final-project/blob/main/07-assignments/Day%201%20-%20Strategic%20Discovery%20Map.html)
 - **Problem hook and value proposition (answered)**: [Day 1 - Problem Hook and Value Proposition - Answered.md](./Day%201%20-%20Problem%20Hook%20and%20Value%20Proposition%20-%20Answered.md)
 
 ## Day 2
