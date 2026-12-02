@@ -4,6 +4,8 @@
 
 > **Drafting note:** The qualitative answers below are drafts built from the research notes (UXR-01 to UXR-12) and bug reports, with the source cited each time. Revise them in your own words before submitting. The reflections are the exercise.
 
+**Builds on:** [Day 1 Problem Hook](./Day%201%20-%20Problem%20Hook%20and%20Value%20Proposition%20-%20Answered.md) for the persona and moment of misery. **Feeds into:** [Day 2 Hypothesis & Metrics](./Day%202%20-%20Hypothesis%20and%20Metrics%20-%20Answered.md).
+
 **Order of work:** Pre-work → Snapshot 1 → Snapshot 2 → Snapshot 3 → Hypothesis. Each snapshot's reflection comes before the next snapshot.
 
 ---

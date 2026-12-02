@@ -2,6 +2,7 @@
 
 > **Module 1 · ★ Deliverable 1.** Answered copy of `01-product-thinking/problem-hook.md`. The original template is unchanged.
 > Drafted from the RouteLogic research notes (UXR-01 to UXR-12), the bug reports, and the Product Health summary. Revise the wording in your own words before submitting.
+> **Builds on:** [Day 1 Strategic Discovery Map](./Day%201%20-%20Strategic%20Discovery%20Map.html) (the retention and dispatch risks). **Feeds into:** [Day 2 Hypothesis & Metrics](./Day%202%20-%20Hypothesis%20and%20Metrics%20-%20Answered.md), which tests this hook against data.
 
 ## 1. Chosen scenario
 

@@ -1,5 +1,7 @@
 # Shift Handoff Wizard, Simplified PRD (RouteLogic)
 
+> **Builds on:** [Day 3 Roadmap](./Day%203%20-%20Roadmap%20-%20Answered.md) (B3 is the Now feature) and [Day 2 Hypothesis & Metrics](./Day%202%20-%20Hypothesis%20and%20Metrics%20-%20Answered.md) (the success metric and guardrail).
+
 **Author:** Me · **Status:** Draft · **Target:** High-Fidelity Prototype · **Persona:** Fleet coordinator (dispatcher)
 
 ## 1. The Big Picture
