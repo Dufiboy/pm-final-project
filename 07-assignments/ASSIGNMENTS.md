@@ -16,3 +16,11 @@ Each assignment is listed by Day. Click a file name to see it on GitHub. Where t
 
 - **Roadmap (answered)**: [Day 3 - Roadmap - Answered.md](./Day%203%20-%20Roadmap%20-%20Answered.md). Scores, lanes, cut list, and reflections.
 - **Interactive roadmap**: [Day 3 - Roadmap - Answered.html](./Day%203%20-%20Roadmap%20-%20Answered.html) · [View rendered](https://htmlpreview.github.io/?https://github.com/Dufiboy/pm-final-project/blob/main/07-assignments/Day%203%20-%20Roadmap%20-%20Answered.html). Click a card to see its rationale, and use the dropdown to move it between lanes.
+
+## Course resources
+
+Product School course materials for Module 4. These links open in the course platform and may need you to be signed in.
+
+- [Module 4 - Sample PRD](https://app.productschool.com/lms/student/content/pmc.ingka%402026.1/outputs/enterprise/ingka/pmc/2026.1/Modules/Module%204%20-%20Sample%20PRD.html)
+- [Module 4 - Roadmap Builder](https://app.productschool.com/lms/student/content/pmc.ingka%402026.1/outputs/enterprise/ingka/pmc/2026.1/Modules/Module%204%20-%20Roadmap%20Builder.html)
+- [Module 4 - Example Roadmap](https://app.productschool.com/lms/student/content/pmc.ingka%402026.1/outputs/enterprise/ingka/pmc/2026.1/Modules/Module%204%20-%20Example%20Roadmap.html)
