@@ -2,7 +2,7 @@
 
 > **Module 4 · ★ Deliverable 4.** Answered copy of `04-roadmap/roadmap-prd-prototype.md`. The original template is unchanged.
 > Scenario B · RouteLogic Velocity · 4-week pilot, 3 accounts · 2 engineers, 1 designer, 1 CS lead.
-> Drafted from our research and the Day 1 and Day 2 answers. The AI baseline has to come from your own LLM run in a fresh chat, so the override answers below are marked to fill in.
+> Scores and lanes below come from the Roadmap Builder export. The AI baseline still needs its own LLM run in a fresh chat, so the override answers are marked to fill in.
 
 ## Pre-work · Strategic anchors
 
@@ -16,44 +16,58 @@
 ## Step 1 · Human baseline
 
 **Instinctive quick wins (before the AI):**
-- **B1 One-Click Compliance Checklist.** It targets the largest gap in the workflow: +11.6 minutes over benchmark, and the step where the workflow loses 23 points. It is the direct test of the primary metric.
-- **B3 Shift Handoff Wizard.** It targets the second-largest gap (+6.8 minutes) and the 31% handoff completion. A guided flow is usually a small build.
+- **B1 One-Click Compliance Checklist.** It targets the largest gap in the workflow: +11.6 minutes over benchmark, and the step where the workflow loses 23 points.
+- **B3 Shift Handoff Wizard.** It targets the second-largest gap (+6.8 minutes) and the 31% handoff completion.
 
-**Unlisted feature to consider adding:** *Reassignment push to drivers* (fixes the 8–15 minute delay in BUG-2044, a Critical bug from UXR-02). It is not in the backlog. Its link to the primary metric is indirect, so I would add it in the builder and score it honestly rather than treat it as a Now item.
+**Unlisted feature to consider adding:** *Reassignment push to drivers* (fixes the 8–15 minute delay in BUG-2044, a Critical bug from UXR-02). It is not in the backlog.
 
-## Step 2 · AI baseline
+## Step 2 · Scores (Roadmap Builder export)
 
-_Fill in after running the "Senior PM" prompt in a fresh LLM chat with the anchors above. Paste the AI's Value and Effort scores here for comparison._
+| Feature | Value | Effort | Quadrant | Decision | Rationale |
+|---|---|---|---|---|---|
+| B1 One-Click Compliance Checklist | 5 | 3 | Major Project | Next | _add your rationale_ |
+| B2 Smart Daily Report Auto-Fill | _blank_ | _blank_ | _blank_ | _blank_ | _score this, or leave it out with a reason_ |
+| B3 Shift Handoff Wizard | 5 | 2 | Quick Win | Now | _add your rationale_ |
+| B4 Mobile-First Coordinator Dashboard | 2 | 5 | Time Sinker | Cut | _add your rationale_ |
+| B5 Step Progress Indicator | 2 | 1 | Fill-In | Later | _add your rationale_ |
+| B6 Driver Alert Notifications | 2 | 4 | Time Sinker | Cut | _add your rationale_ |
+| B7 Contextual AI ETA Display | 1 | 2 | Fill-In | Later | _add your rationale_ |
+| B8 Fleet Analytics Manager View | 1 | 4 | Time Sinker | Cut | _add your rationale_ |
+| B9 Compliance Audit Trail Export | 2 | 2 | Fill-In | Later | _add your rationale_ |
+| B10 In-App Coordinator Training | 2 | 2 | Fill-In | Later | _add your rationale_ |
+
+**Check before you submit:**
+- **B2 is unscored.** Score it, or record why it is left out.
+- **Rationales are empty.** The builder asks for one line per feature.
 
 ## Step 3 · Override and decide
 
 **Where did you override the AI?** _(feature, old vs. new score, why)_
-_Fill in once you have the AI scores. My expected overrides:_
-- **B6 Driver Alert Notifications:** I would expect the AI to score it low on Value because it does not move handoff completion directly. I would raise it to Next, because BUG-2044 is Critical and drivers act on stale routes.
-- **B7 Contextual AI ETA Display:** I would expect the AI to score it medium. I would lower it, because only 11% of drivers and 23% of coordinators use AI ETAs.
+_Fill in once you have the AI baseline. Two cases to check against your evidence:_
+- **B6 Driver Alert Notifications (scored Value 2, Cut):** BUG-2044 is a Critical bug, and drivers act on stale routes (UXR-02). Cutting B6 needs a reason that the pilot metric is more important. Otherwise it belongs in Next.
+- **B1 One-Click Compliance Checklist (scored Next, not Now):** it has the highest Value (5) and is the direct test of the primary metric. Moving it to Now or keeping it in Next needs a stated reason. Your draft says Now.
 
 **Did the AI over-value a Sales or Engineering request that the M2 interviews don't support?**
-_Fill in. Candidates to check: B8 Fleet Analytics Manager View (Sales) and B10 In-App Coordinator Training (CS). Managers already rate Reporting 4.5, so the manager view solves a problem the research doesn't show._
+_Fill in. Check B8 Fleet Analytics Manager View (Sales): managers already rate Reporting 4.5, so the research doesn't show a need. Cut is consistent with that._
 
 **Did it underweight something the M3 cohort or funnel data strongly supports?**
-_Fill in. Check whether B5 Step Progress Indicator and B9 Compliance Audit Trail Export are scored in line with the drop-off data and the guardrail._
+_Fill in. Check B9 Compliance Audit Trail Export (Value 2, Later) against the guardrail. If the pilot changes compliance logging, an audit export may be needed to keep completeness._
 
-## Lanes (draft, to validate against your AI scores)
+## Step 4 · Roadmap lanes (builder)
 
-| Lane | Features | Reason |
-|---|---|---|
-| **Now** (this sprint) | B1 One-Click Compliance Checklist, B3 Shift Handoff Wizard | The two largest time gaps on the primary metric |
-| **Next** | B2 Smart Daily Report Auto-Fill, B6 Driver Alert Notifications, B9 Compliance Audit Trail Export | B2 depends on B1 data. B6 addresses a Critical bug. B9 protects the guardrail |
-| **Later** | B4 Mobile-First Coordinator Dashboard, B5 Step Progress Indicator, B10 In-App Coordinator Training | Useful, but no direct link to the primary metric in the pilot window |
-| **Cut** | B7 Contextual AI ETA Display, B8 Fleet Analytics Manager View | Low adoption (11% and 23%), and managers already rate reporting 4.5 |
+| Lane | Features |
+|---|---|
+| **Now** (pilot, 4 weeks, 3 accounts) | B3 Shift Handoff Wizard |
+| **Next** (GA release, weeks 5–8) | B1 One-Click Compliance Checklist |
+| **Later** (backlog) | B5 Step Progress Indicator, B7 Contextual AI ETA Display, B9 Compliance Audit Trail Export, B10 In-App Coordinator Training |
+| **Cut list** | B4 Mobile-First Coordinator Dashboard, B6 Driver Alert Notifications, B8 Fleet Analytics Manager View |
 
-## Step 4 · Generate
+**My "Now" lane (this sprint):** _Fill in. The builder has only B3 in Now. Decide whether B1 belongs in the pilot with it, since the pilot is 4 weeks and the team is 2 engineers._
 
-**My "Now" lane (this sprint):**
-1. **B1 One-Click Compliance Checklist.** Biggest gap, direct test of the primary metric.
-2. **B3 Shift Handoff Wizard.** Second-largest gap, and the handoff step is where the funnel drops to 31%.
+**What I cut, and the "no" I am protecting the scope from:** _Fill in. The cut list includes B6, which I would challenge against BUG-2044. Your "no" should be specific: for example, no manager dashboards during the pilot._
 
-**What I cut, and the "no" I am protecting the scope from:**
-I cut B7 and B8. The "no" is: **no new AI features and no manager-facing dashboards** during this pilot. Both would add screens to a product that already has too many, and neither moves the coordinator's primary metric.
+**Prototype / roadmap screenshot:** _Not yet created. Take a screenshot of the builder's roadmap once the rationales are filled in._
 
-**Prototype / roadmap screenshot:** _Not yet created. The HTML roadmap comes from the Roadmap Builder, which I can't open from here._
+---
+
+**Builder note:** the anchor fields in the builder show the labels twice ("Moment of misery: Moment of misery: …" and "Guardrail metric: Guardrail metric: …"). Remove the repeated label in the builder so the export reads cleanly.
