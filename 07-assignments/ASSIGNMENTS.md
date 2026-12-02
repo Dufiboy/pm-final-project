@@ -33,6 +33,7 @@ Each day builds on the one before. Day 3 is the reference pattern: each answered
 - **Roadmap (answered)**: [Day 3 - Roadmap - Answered.md](./Day%203%20-%20Roadmap%20-%20Answered.md). Scores, lanes, cut list, and reflections.
 - **Interactive roadmap**: [Day 3 - Roadmap - Answered.html](./Day%203%20-%20Roadmap%20-%20Answered.html) · [View rendered](https://htmlpreview.github.io/?https://github.com/Dufiboy/pm-final-project/blob/main/07-assignments/Day%203%20-%20Roadmap%20-%20Answered.html). Click a card to see its rationale, and use the dropdown to move it between lanes.
 - **Simplified PRD (answered)**: [Day 3 - Simplified PRD - Answered.md](./Day%203%20-%20Simplified%20PRD%20-%20Answered.md). The Shift Handoff Wizard PRD: vision, user stories, screens, requirements, scope, and evals.
+- **PRD sprint (answered)**: [Day 3 - PRD Sprint - Answered.md](./Day%203%20-%20PRD%20Sprint%20-%20Answered.md). The Now feature, must-haves, demotions, and what the PRD makes explicit. The prototype link and gap are still open.
 - **Simplified PRD, formatted**: [Day 3 - Simplified PRD - Answered.html](./Day%203%20-%20Simplified%20PRD%20-%20Answered.html) · [View rendered](https://htmlpreview.github.io/?https://github.com/Dufiboy/pm-final-project/blob/main/07-assignments/Day%203%20-%20Simplified%20PRD%20-%20Answered.html). The same PRD laid out like the Product School sample.
 
 ## Course resources
