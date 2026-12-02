@@ -2,6 +2,17 @@
 
 Each assignment is listed by Day. Click a file name to see it on GitHub. Where there is a **View rendered** link, click it to see the page as it looks, not as code.
 
+## How the assignments connect
+
+Each day builds on the one before. Day 3 is the reference pattern: each answered file names what it builds on and what it feeds into, and has a rendered HTML copy beside it.
+
+1. [Day 1 Strategic Discovery Map](./Day%201%20-%20Strategic%20Discovery%20Map.html): the risks and jobs
+2. [Day 1 Problem Hook](./Day%201%20-%20Problem%20Hook%20and%20Value%20Proposition%20-%20Answered.md): the hook, built on 1
+3. [Day 2 Hypothesis Exercise](./Day%202%20-%20Hypothesis%20Exercise%20-%20RouteLogic%20Velocity.md): the data snapshots, built on 2
+4. [Day 2 Hypothesis & Metrics](./Day%202%20-%20Hypothesis%20and%20Metrics%20-%20Answered.md): the hypothesis, built on 3
+5. [Day 3 Roadmap](./Day%203%20-%20Roadmap%20-%20Answered.md): the Now / Next / Later lanes, built on 4
+6. [Day 3 Simplified PRD](./Day%203%20-%20Simplified%20PRD%20-%20Answered.md): the Now feature in detail, built on 5
+
 ## Day 1
 
 - **Strategic discovery mindmap (RouteLogic)**: [Day 1 - Strategic Discovery Map.html](./Day%201%20-%20Strategic%20Discovery%20Map.html) · [View rendered](https://htmlpreview.github.io/?https://github.com/Dufiboy/pm-final-project/blob/main/07-assignments/Day%201%20-%20Strategic%20Discovery%20Map.html)

@@ -4,6 +4,8 @@
 > Scenario B · RouteLogic Velocity · 4-week pilot, 3 accounts · 2 engineers, 1 designer, 1 CS lead.
 > Scores and lanes below come from the Roadmap Builder export. The AI baseline still needs its own LLM run in a fresh chat, so the override answers are marked to fill in.
 
+> **Builds on:** [Day 2 Hypothesis & Metrics](./Day%202%20-%20Hypothesis%20and%20Metrics%20-%20Answered.md) (the anchors below) and [Day 1 Problem Hook](./Day%201%20-%20Problem%20Hook%20and%20Value%20Proposition%20-%20Answered.md). **Feeds into:** [Day 3 Simplified PRD](./Day%203%20-%20Simplified%20PRD%20-%20Answered.md), which details the Now feature (B3).
+
 ## Pre-work · Strategic anchors
 
 | Anchor | Answer | Source |
