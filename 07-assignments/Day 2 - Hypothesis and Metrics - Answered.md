@@ -1,7 +1,7 @@
 # Hypothesis & Success Metrics (Answered)
 
 > **Module 3 · ★ Deliverable 3.** Answered copy of `03-analytics/hypothesis-and-metrics.md`. The original template is unchanged.
-> Evidence and reflections: [Hypothesis Exercise - RouteLogic Velocity](Hypothesis%20Exercise%20-%20RouteLogic%20Velocity.md)
+> Evidence and reflections: [Day 2 - Hypothesis Exercise - RouteLogic Velocity](Day%202%20-%20Hypothesis%20Exercise%20-%20RouteLogic%20Velocity.md)
 
 ## Finalized product hypothesis
 

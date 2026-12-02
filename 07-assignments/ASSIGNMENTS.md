@@ -9,7 +9,7 @@ Each assignment is listed by Day. Click a file name to see it on GitHub. Where t
 
 ## Day 2
 
-- **Hypothesis exercise, RouteLogic Velocity**: [Hypothesis Exercise - RouteLogic Velocity.md](./Hypothesis%20Exercise%20-%20RouteLogic%20Velocity.md). Three snapshots, each with its reflection, then the hypothesis.
+- **Hypothesis exercise, RouteLogic Velocity**: [Day 2 - Hypothesis Exercise - RouteLogic Velocity.md](./Day%202%20-%20Hypothesis%20Exercise%20-%20RouteLogic%20Velocity.md). Three snapshots, each with its reflection, then the hypothesis.
 - **Hypothesis and metrics (answered)**: [Day 2 - Hypothesis and Metrics - Answered.md](./Day%202%20-%20Hypothesis%20and%20Metrics%20-%20Answered.md). The final hypothesis and success metrics. The template it answers is in [03-analytics/hypothesis-and-metrics.md](../03-analytics/hypothesis-and-metrics.md).
 
 ## Day 3
